@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-dark: #05070D;
+  --color-accent-blue: #1EC8FF;
+  --color-mid-blue: #2F6BFF;
+  --color-purple-main: #6A3CFF;
+  --color-purple-vibrant: #8A2BFF;
+  --color-gray-text: #A0A7B8;
+  
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-primary-dark text-white font-sans antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  
+  .premium-gradient {
+    background: linear-gradient(135deg, var(--color-mid-blue) 0%, var(--color-purple-main) 100%);
+  }
+  
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(30, 200, 255, 0.3);
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');

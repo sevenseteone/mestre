@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper to check if user is signed in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper to check ownership
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Helper to check ownership by UID or Email
+    function isDataOwner(userId) {
+      return isSignedIn() && (
+        request.auth.uid == userId || 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.id == userId ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.email == request.auth.token.email
+      );
+    }
+
+    // Helper to check admin status via document lookup
+    function isAdmin() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- USERS ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && (request.auth.uid == userId || resource.data.email == request.auth.token.email || isAdmin());
+      allow list: if isSignedIn(); // Allow list for sync but they only see what query filters
+      allow create: if isSignedIn(); 
+      allow update: if isSignedIn() && (request.auth.uid == userId || resource.data.id == request.auth.uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // --- CLIENTS ---
+    match /clients/{clientId} {
+      allow read: if isSignedIn(); // Rely on query filters in code for security, list is forced by query
+      allow write: if isSignedIn();
+    }
+
+    // --- BUDGETS ---
+    match /budgets/{budgetId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+
+    // --- APPOINTMENTS ---
+    match /appointments/{appointmentId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+
+    // --- SHOPPING ---
+    match /shopping/{itemId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+
+    // --- SETTINGS ---
+    match /settings/config {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

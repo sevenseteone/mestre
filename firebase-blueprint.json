@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App users (Gesseiros)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "companyName": { "type": "string" },
+        "profession": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "defaultPixKey": { "type": "string" },
+        "defaultPixName": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "isSubscribed": { "type": "boolean" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "name", "email", "isAdmin", "isSubscribed"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Clients managed by users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["id", "userId", "name"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Budgets created by users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "serviceType": { "type": "string" },
+        "totalValue": { "type": "number" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pendente", "Pago", "Cancelado", "Concluído"] }
+      },
+      "required": ["id", "userId", "clientName", "serviceType", "totalValue", "status"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Schedule events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pendente", "Concluído", "Cancelado"] }
+      },
+      "required": ["id", "userId", "date", "reason", "status"]
+    },
+    "ShoppingItem": {
+      "title": "ShoppingItem",
+      "description": "Materials to buy",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productName": { "type": "string" },
+        "price": { "type": "number" },
+        "deadline": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pendente", "Comprado", "Cancelado"] }
+      },
+      "required": ["id", "userId", "productName", "status"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application configuration",
+      "type": "object",
+      "properties": {
+        "registrationPixKey": { "type": "string" },
+        "registrationPixName": { "type": "string" },
+        "registrationPrice": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Client database"
+    },
+    "/budgets/{budgetId}": {
+      "schema": "Budget",
+      "description": "Budget documents"
+    },
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Calendar events"
+    },
+    "/shopping/{itemId}": {
+      "schema": "ShoppingItem",
+      "description": "Shopping list items"
+    },
+    "/settings/config": {
+      "schema": "AppSettings",
+      "description": "Global app settings"
+    }
+  }
+}
